@@ -27,6 +27,7 @@ void Blocco4(int hBlock, int bBlock, int xB4, int yB4, Color verdeSfondo, int ro
 void Blocco5(int hBlock, int bBlock, int xB5, int yB5, Color verdeSfondo, int rotazione);
 void Blocco6(int hBlock, int bBlock, int xB6, int yB6, Color verdeSfondo, int rotazione);
 void Blocco7(int hBlock, int bBlock, int xB7, int yB7, Color verdeSfondo, int rotazione);
+void BloccoSpeciale(int hBlock, int bBlock, int xB8, int yB8, Color verdeSfondo, int rotazione, Color belVerde);
 
 void DisegnaGriglia(int griglia[Righe][Colonne], int hBlock, int bBlock, Color verdeSfondo);
 void OttieniCelle(int tipo, int x, int y, int rot, int size, int cx[4], int cy[4], int& numCelle);
@@ -34,10 +35,10 @@ bool PosizioneValida(int tipo, int x, int y, int rot, int size, int griglia[Righ
 void FissaBloccoInGriglia(int tipo, int x, int y, int rot, int size, int griglia[Righe][Colonne]);
 void Controlla_RompiRighe(int griglia[Righe][Colonne], int& Punteggio, int& VitaBoss);
 
-void DisegnaBoss(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
-void DisegnaBoss1(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
-void DisegnaBoss2(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
-void DisegnaBoss3(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
+void DisegnaBoss_Fase0(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
+void DisegnaBoss_Fase1(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
+void DisegnaBoss_Fase2(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
+void DisegnaBoss_Fase3(int x, int y, int bBlock, int hBlock, Color VeryDarkRed);
 
 
 void run() {
@@ -45,7 +46,23 @@ void run() {
 	Image BossFrame = LoadImage("BossImg.png");
 	Image Comandi = LoadImage("Comandi.png");
 
+
+	////ControlloTastoMouse//////////////////////////////
+	bool TastoAncoraPremuto = true;
+	/////////////////////////////////////////////////////
+
+	//BOSS INIZIALIZZAZIONI E DICHIARAZIONI//////////////////
 	int VitaBoss = 1000;
+
+	int PatternPerDistruzione = 0;
+
+	int x = 0; int y = 0;
+
+	int yBoss = IMM2D_HEIGHT - 100;
+	bool situazioneA = true;
+	bool situazioneB = false;
+	int Contatore = 0;
+	/////////////////////////////////////////////////////////
 
 
 	DrawRectangle(IMM2D_WIDTH - 40, 0, 40, 120, Black);
@@ -202,6 +219,7 @@ Inizio:
 
 	//INIZIO CICLO/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	while (true) {
+
 		if (condizioneNuovoBlocco) {
 			QualeBlocco = QualeProssimoBlocco;
 			rotazione = 0;
@@ -345,6 +363,32 @@ Inizio:
 			}
 
 
+
+
+
+			//PAUSA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+			DrawRectangle(IMM2D_WIDTH - (GrandezzaRettangoloLaterale_e_PuntoBello / 2 + 25), IMM2D_HEIGHT - 41, 50, 25, White);
+			DrawRectangle(IMM2D_WIDTH - ((GrandezzaRettangoloLaterale_e_PuntoBello / 2) + 24), IMM2D_HEIGHT - 40, 48, 23, Red);
+			DrawString(IMM2D_WIDTH - ((GrandezzaRettangoloLaterale_e_PuntoBello / 2) + 24), IMM2D_HEIGHT - 37, "PAUSA", "Arial", 10, White);
+
+
+			if (TastoAncoraPremuto == false &&
+				(MouseY() >= IMM2D_HEIGHT - 41 && MouseY() <= (IMM2D_HEIGHT - 41 + 25)) && (MouseX() >= IMM2D_WIDTH - (GrandezzaRettangoloLaterale_e_PuntoBello / 2 + 25))
+				&& MouseX() <= IMM2D_WIDTH - (GrandezzaRettangoloLaterale_e_PuntoBello / 2 - 25))
+			{
+
+				if (LeftMousePressed()) {
+					FermaMusica();
+					goto PAUSA;
+				}
+
+			}
+
+			if (LeftMousePressed()) {
+				TastoAncoraPremuto = true;
+			}
+			else { TastoAncoraPremuto = false; }
+			////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			Wait(50);
 			Clear(verdeSfondo);
 		}
@@ -408,6 +452,21 @@ GameOver:
 
 
 
+PAUSA:
+
+	FermaMusica();
+	AvviaMusicaSottofondo(L"musica_attesa.wav");
+	while (true) {
+		Clear();
+		DrawString(0, 0, "Clicca ENTER per ricominciare", "Arial", 10, White);
+
+		char tasto = LastKey();
+		if (tasto == Enter) {
+			FermaMusica();
+			goto Inizio;
+		}
+		Wait(90);
+	}
 
 
 
@@ -423,7 +482,7 @@ BossBattle:
 	FermaMusica();
 	Clear(Black);
 	//MUSICA/////////////////////////////////////
-	AvviaMusicaSottofondo(L"Tetris++BossBattle.wav");
+	AvviaMusicaSottofondo(L"Tetris++BossBattle1.wav");
 	/////////////////////////////////////////////
 	Wait(2000);
 
@@ -458,33 +517,33 @@ BossBattle:
 	//DISEGNO BOSS
 	Clear(DarkRed);
 	Wait(1000);
-	int x = 0; int y = 0;
-	DisegnaBoss(x, y, bBlock, hBlock, VeryDarkRed);
+	x = 0; y = 0;
+	DisegnaBoss_Fase0(x, y, bBlock, hBlock, VeryDarkRed);
 
 	Wait(1750);
 	Clear(DarkRed);
-	DisegnaBoss1(x, y, bBlock, hBlock, VeryDarkRed);
+	DisegnaBoss_Fase1(x, y, bBlock, hBlock, VeryDarkRed);
 
 	Wait(1750);
 	Clear(DarkRed);
-	DisegnaBoss2(x, y, bBlock, hBlock, VeryDarkRed);
+	DisegnaBoss_Fase2(x, y, bBlock, hBlock, VeryDarkRed);
 
 	Wait(1750);
 	Clear(DarkRed);
-	DisegnaBoss3(x, y, bBlock, hBlock, VeryDarkRed);
+	DisegnaBoss_Fase3(x, y, bBlock, hBlock, VeryDarkRed);
 
 	Wait(1750);
 	Clear(DarkRed);
 
 	/*FermaMusica();
 	//MUSICA/////////////////////////////////////
-	AvviaMusicaSottofondo(L"Tetris++BossBattle.wav");
+	AvviaMusicaSottofondo(L"Tetris++BossBattle1.wav");
 	/////////////////////////////////////////////
 	*/
-	int yBoss = IMM2D_HEIGHT - 100;
-	bool situazioneA = true;
-	bool situazioneB = false;
-	int Contatore = 0;
+	yBoss = IMM2D_HEIGHT - 100;
+	situazioneA = true;
+	situazioneB = false;
+	Contatore = 0;
 
 	while (true) {
 		if (condizioneNuovoBlocco) {
@@ -567,6 +626,8 @@ BossBattle:
 			case 7:
 				Blocco7(hBlock, bBlock, xAttuale, yAttuale, verdeSfondo, rotazione);
 				break;
+			case 8:
+				BloccoSpeciale(hBlock, bBlock, xAttuale, yAttuale, verdeSfondo, rotazione, belVerde);
 			}
 
 			//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -579,7 +640,9 @@ BossBattle:
 
 			//DisegnaProssimoBlocco///////////////////////////////////////////////////////////////////////////////////////////
 			if (CondizioneProssimoBlocco) {
-				QualeProssimoBlocco = rand() % 7 + 1;
+				QualeProssimoBlocco = rand() % 8 + 1;
+				//if (QualeProssimoBlocco == 8) {
+				//}
 				CondizioneProssimoBlocco = false;
 			}
 
@@ -627,11 +690,16 @@ BossBattle:
 				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 47, 22, ((GrandezzaPredefinita * 5) / 4) - 4, ((GrandezzaPredefinita * 5) / 4) - 4, belVerde);
 				Blocco7(hBlock / 4, bBlock / 4, GrandezzaRettangoloLaterale_e_PuntoBello + 50, 25, verdeSfondo, 0);
 				break;
+			case 8:
+				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 45, 20, (GrandezzaPredefinita * 3) / 4, (GrandezzaPredefinita * 5) / 4, belVerde);
+				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 46, 21, ((GrandezzaPredefinita * 3) / 4) - 2, ((GrandezzaPredefinita * 5) / 4) - 2, DarkGray);
+				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 47, 22, ((GrandezzaPredefinita * 3) / 4) - 4, ((GrandezzaPredefinita * 5) / 4) - 4, Yellow);
+				BloccoSpeciale(hBlock / 4, bBlock / 4, GrandezzaRettangoloLaterale_e_PuntoBello + 50, 25, verdeSfondo, rotazione, belVerde);
 			}
 
 
 
-			//BOSS FRAME///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+			//BOSS FRAME e VITA////////////////////////////////////////////////////////////////////////////////////////////////////////////
 			DrawImage(GrandezzaRettangoloLaterale_e_PuntoBello + 50, yBoss, BossFrame);
 
 			DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 50, IMM2D_HEIGHT - 25, 60, 10, White);
@@ -664,6 +732,9 @@ BossBattle:
 
 			}
 
+			if (VitaBoss <= 0) {
+				goto MorteBoss1;
+			}
 
 			Wait(15);
 			Clear(DarkRed);
@@ -684,6 +755,53 @@ BossBattle:
 			condizioneNuovoBlocco = true;
 		}
 	}
+
+
+
+
+MorteBoss1:
+	FermaMusica();
+	Clear();
+	AvviaMusicaSottofondo(L"MorteBoss1.wav");
+	DisegnaBoss_Fase0(x, y, bBlock, hBlock, VeryDarkRed);
+	Wait(1000);
+	Clear();
+	DisegnaBoss_Fase3(x, y, bBlock, hBlock, VeryDarkRed);
+	Wait(1000);
+	Clear();
+	DisegnaBoss_Fase0(x, y, bBlock, hBlock, VeryDarkRed);
+	Wait(1000);
+	Clear();
+
+	for (int i = 0; i < 50; i++) {
+		x = 40;
+		y = 40;
+
+		PatternPerDistruzione = 0;
+
+		for (int r = 0; r < 6; r++) {
+
+			PatternPerDistruzione++;
+			for (int c = 0; c < 6; c++) {
+				PatternPerDistruzione++;
+				if (PatternPerDistruzione != RandomInt(1, 6) && PatternPerDistruzione != RandomInt(7, 12) && PatternPerDistruzione != RandomInt(13, 18) && PatternPerDistruzione != RandomInt(19, 24) && PatternPerDistruzione != RandomInt(25, 36)) {
+					DrawRectangle(x, y, bBlock, hBlock, Black);
+					DrawRectangle(x + 1, y + 1, bBlock - 2, hBlock - 2, DarkRed);
+					DrawRectangle(x + 2, y + 2, bBlock - 4, hBlock - 4, Black);
+				}
+				y += 20;
+			}
+			y = 40;
+
+			x += 20;
+		}
+
+
+		Wait(110);
+		Clear();
+	}
+	Wait(3000);
+	goto Inizio;
 }
 
 
@@ -949,6 +1067,21 @@ void Blocco7(int hBlock, int bBlock, int xB7, int yB7, Color verdeSfondo, int ro
 	}
 }
 
+
+void BloccoSpeciale(int hBlock, int bBlock, int xB8, int yB8, Color verdeSfondo, int rotazione, Color belVerde) {
+	DisegnaCella(xB8, yB8, bBlock, hBlock, verdeSfondo);
+}
+
+
+
+
+
+
+
+
+
+
+
 void OttieniCelle(int tipo, int x, int y, int rot, int size, int cx[4], int cy[4], int& numCelle) {
 	if (tipo == 1) {
 		numCelle = 4;
@@ -1105,6 +1238,11 @@ void OttieniCelle(int tipo, int x, int y, int rot, int size, int cx[4], int cy[4
 			cx[3] = x; cy[3] = y + size;
 		}
 	}
+
+	else if (tipo == 8) {
+		numCelle = 1;
+		cx[0] = x; cy[0] = y;
+	}
 }
 
 
@@ -1125,7 +1263,7 @@ void OttieniCelle(int tipo, int x, int y, int rot, int size, int cx[4], int cy[4
 
 
 
-void DisegnaBoss(int x, int y, int bBlock, int hBlock, Color DarkRed) {
+void DisegnaBoss_Fase0(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 	//1
 	x = 40;
 	y = 40;
@@ -1448,7 +1586,7 @@ void DisegnaBoss(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 
 
 
-void DisegnaBoss1(int x, int y, int bBlock, int hBlock, Color DarkRed) {
+void DisegnaBoss_Fase1(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 	//1
 	x = 40;
 	y = 40;
@@ -1768,7 +1906,7 @@ void DisegnaBoss1(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 
 
 
-void DisegnaBoss2(int x, int y, int bBlock, int hBlock, Color DarkRed) {
+void DisegnaBoss_Fase2(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 	//1
 	x = 40;
 	y = 40;
@@ -2089,7 +2227,7 @@ void DisegnaBoss2(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 
 
 
-void DisegnaBoss3(int x, int y, int bBlock, int hBlock, Color DarkRed) {
+void DisegnaBoss_Fase3(int x, int y, int bBlock, int hBlock, Color DarkRed) {
 	//1
 	x = 40;
 	y = 40;
