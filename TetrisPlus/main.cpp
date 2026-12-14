@@ -52,7 +52,7 @@ void run() {
 	/////////////////////////////////////////////////////
 
 	//BOSS INIZIALIZZAZIONI E DICHIARAZIONI//////////////////
-	int VitaBoss = 1000;
+	int VitaBoss = 2000;
 
 	int PatternPerDistruzione = 0;
 
@@ -216,7 +216,6 @@ Inizio:
 		AvviaMusicaSottofondo(L"AudioTetrisBasic.wav");
 		break;
 	}
-
 	//INIZIO CICLO/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	while (true) {
 
@@ -408,7 +407,7 @@ Inizio:
 			condizioneNuovoBlocco = true;
 		}
 
-		if (Punteggio >= 5000) {
+		if (Punteggio >= 5000 && Punteggio <= 5500) {
 			goto BossBattle;
 		}
 	}
@@ -691,9 +690,9 @@ BossBattle:
 				Blocco7(hBlock / 4, bBlock / 4, GrandezzaRettangoloLaterale_e_PuntoBello + 50, 25, verdeSfondo, 0);
 				break;
 			case 8:
-				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 45, 20, (GrandezzaPredefinita * 3) / 4, (GrandezzaPredefinita * 5) / 4, belVerde);
-				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 46, 21, ((GrandezzaPredefinita * 3) / 4) - 2, ((GrandezzaPredefinita * 5) / 4) - 2, DarkGray);
-				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 47, 22, ((GrandezzaPredefinita * 3) / 4) - 4, ((GrandezzaPredefinita * 5) / 4) - 4, Yellow);
+				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 45, 20, (GrandezzaPredefinita * 3) / 4, (GrandezzaPredefinita * 3) / 4, belVerde);
+				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 46, 21, ((GrandezzaPredefinita * 3) / 4) - 2, ((GrandezzaPredefinita * 3) / 4) - 2, DarkGray);
+				DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 47, 22, ((GrandezzaPredefinita * 3) / 4) - 4, ((GrandezzaPredefinita * 3) / 4) - 4, Yellow);
 				BloccoSpeciale(hBlock / 4, bBlock / 4, GrandezzaRettangoloLaterale_e_PuntoBello + 50, 25, verdeSfondo, rotazione, belVerde);
 			}
 
@@ -703,7 +702,7 @@ BossBattle:
 			DrawImage(GrandezzaRettangoloLaterale_e_PuntoBello + 50, yBoss, BossFrame);
 
 			DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 50, IMM2D_HEIGHT - 25, 60, 10, White);
-			DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 51, IMM2D_HEIGHT - 24, (VitaBoss / 17), 8, Red);
+			DrawRectangle(GrandezzaRettangoloLaterale_e_PuntoBello + 51, IMM2D_HEIGHT - 24, (VitaBoss / 34), 8, Red);
 			DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 51, IMM2D_HEIGHT - 25, (std::to_string(VitaBoss) + " HP").c_str(), "Arial", 6, White);
 			//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -715,7 +714,7 @@ BossBattle:
 				Contatore = 0;
 
 				if (situazioneA) {
-					if (yBoss >= IMM2D_HEIGHT - 105) {
+					if (yBoss >= (IMM2D_HEIGHT - 95)) {
 						situazioneA = false;
 						situazioneB = true;
 					}
@@ -723,7 +722,7 @@ BossBattle:
 				}
 
 				if (situazioneB) {
-					if (yBoss <= IMM2D_HEIGHT - 95) {
+					if (yBoss <= (IMM2D_HEIGHT - 105)) {
 						situazioneB = false;
 						situazioneA = true;
 					}
@@ -733,10 +732,13 @@ BossBattle:
 			}
 
 			if (VitaBoss <= 0) {
+				AvviaMusicaSottofondo(L"EmotionalDamage.wav");
+				Wait(3300);
+				Punteggio += 3000;
 				goto MorteBoss1;
 			}
 
-			Wait(15);
+			Wait(20);
 			Clear(DarkRed);
 		}
 
