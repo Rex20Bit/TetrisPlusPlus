@@ -107,6 +107,8 @@ void run() {
 
 		DrawString(0, 120, "- Tetris Cool", "Arial", 10, LightBlue);
 
+		DrawString(0, 140, "- Cool Music 1", "Arial", 10, LightGray);
+
 		//
 		DrawString(160, IMM2D_HEIGHT - 20, "START", "Arial", 8, White);
 		//
@@ -146,10 +148,18 @@ void run() {
 			}
 		}
 
+		if (MouseY() >= 140 && MouseY() <= 150) {
+			DrawLine(10, 154, 85, 154, 1, LightGray);
+			if (!MActive[4] && LeftMousePressed()) {
+				goto Musica5;
+			}
+		}
+
 		if (MActive[0]) { DrawCircle(90, 70, 3, Blue); }			if (MActive[0]) { DrawCircle(90, 70, 1, DarkGray); }
 		if (MActive[1]) { DrawCircle(112, 90, 3, Blue); }			if (MActive[1]) { DrawCircle(112, 90, 1, DarkGray); }
 		if (MActive[2]) { DrawCircle(73, 110, 3, Blue); }			if (MActive[2]) { DrawCircle(73, 110, 1, DarkGray); }
 		if (MActive[3]) { DrawCircle(76, 130, 3, Blue); }			if (MActive[3]) { DrawCircle(76, 130, 1, DarkGray); }
+		if (MActive[4]) { DrawCircle(90, 150, 3, Blue); }			if (MActive[4]) { DrawCircle(90, 150, 1, DarkGray); }
 
 		Wait(90);
 		Clear();
@@ -195,6 +205,16 @@ Musica4:
 	MActive[3] = true;
 	MA = 4;
 	goto Music;
+
+Musica5:
+	FermaMusica();
+	AvviaMusicaSottofondo(L"CoolMusic1.wav");
+	for (int i = 0; i < 10; i++) {
+		MActive[i] = false;
+	}
+	MActive[4] = true;
+	MA = 5;
+	goto Music;
 	///////////////////////////////////////////////////////////////////////
 
 
@@ -211,6 +231,9 @@ Inizio:
 		break;
 	case 4:
 		AvviaMusicaSottofondo(L"AudioTetris3.wav");
+		break;
+	case 5:
+		AvviaMusicaSottofondo(L"CoolMusic1.wav");
 		break;
 	default:
 		AvviaMusicaSottofondo(L"AudioTetrisBasic.wav");
