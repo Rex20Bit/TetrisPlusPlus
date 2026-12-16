@@ -286,7 +286,7 @@ Inizio:
 			}
 
 			// ROTAZIONE
-			if (tasto == 'w' || tasto == 'W' || tasto == 'r' || tasto == 'R' || tasto == ' ') {
+			if (tasto == 'w' || tasto == 'W' || tasto == 'r' || tasto == 'R' || tasto == Up) {
 				int prossimaRot = (rotazione + 1) % 4;
 				if (PosizioneValida(QualeBlocco, xAttuale, yAttuale, prossimaRot, GrandezzaPredefinita, griglia)) {
 					rotazione = prossimaRot;
@@ -294,7 +294,7 @@ Inizio:
 			}
 
 			// DISCESA VELOCE
-			if (tasto == 's' || tasto == 'S' || tasto == Down) {
+			if (tasto == 's' || tasto == 'S' || tasto == Down || tasto == ' ') {
 				if (PosizioneValida(QualeBlocco, xAttuale, yAttuale + GrandezzaPredefinita, rotazione, GrandezzaPredefinita, griglia)) {
 					yAttuale += GrandezzaPredefinita;
 				}
@@ -328,7 +328,7 @@ Inizio:
 
 
 			// Disegna il PUNTEGGIO //////////////////////////////////////////////////////////////////////////////////////////
-			DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+			DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 			//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
@@ -656,7 +656,7 @@ BossBattle:
 
 
 			// Disegna il PUNTEGGIO //////////////////////////////////////////////////////////////////////////////////////////
-			DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+			DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 			//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
@@ -756,7 +756,7 @@ BossBattle:
 
 			if (VitaBoss <= 0) {
 				AvviaMusicaSottofondo(L"EmotionalDamage.wav");
-				Wait(3300);
+				Wait(3500);
 				Punteggio += 3000;
 				goto MorteBoss1;
 			}
@@ -826,6 +826,7 @@ MorteBoss1:
 		Clear();
 	}
 	Wait(3000);
+	QualeProssimoBlocco = rand() % 7 + 1;
 	goto Inizio;
 }
 
