@@ -84,7 +84,7 @@ void run() {
 
 	int rotazione = 0;
 
-	int Punteggio = 0;
+	int Punteggio = 5000;
 
 	int GrandezzaRettangoloLaterale_e_PuntoBello = IMM2D_WIDTH - 120;
 	///////////////////////////////////////////////
@@ -443,14 +443,14 @@ GameOver:
 
 	Clear(DarkRed);
 	DrawRectangle(120, 0, GrandezzaRettangoloLaterale_e_PuntoBello, IMM2D_HEIGHT, Black);
-	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 23, "GAME", "Arial", 14, Red);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 1, "OVER", "Arial", 14, Red);
 	Wait(750);
 
 	Clear(DarkRed);
 	DrawRectangle(120, 0, GrandezzaRettangoloLaterale_e_PuntoBello, IMM2D_HEIGHT, Black);
-	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 	Wait(750);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 23, "GAME", "Arial", 14, Red);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 1, "OVER", "Arial", 14, Red);
@@ -458,7 +458,7 @@ GameOver:
 
 	Clear(DarkRed);
 	DrawRectangle(120, 0, GrandezzaRettangoloLaterale_e_PuntoBello, IMM2D_HEIGHT, Black);
-	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 	Wait(750);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 23, "GAME", "Arial", 14, Red);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 1, "OVER", "Arial", 14, Red);
@@ -512,7 +512,7 @@ BossBattle:
 
 	Clear(DarkRed);
 	DrawRectangle(120, 0, GrandezzaRettangoloLaterale_e_PuntoBello, IMM2D_HEIGHT, Black);
-	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 	DrawImage(IMM2D_WIDTH - ((float)(GrandezzaRettangoloLaterale_e_PuntoBello / 2) * 1.75), 50, Comandi);
 	DrawString(120 / 2 - 35, (IMM2D_HEIGHT / 2) - 23, "TETRIS", "Arial", 14, Red);
 	DrawString(120 / 2 - 28, (IMM2D_HEIGHT / 2) - 1, "BOSS", "Arial", 14, Red);
@@ -520,7 +520,7 @@ BossBattle:
 
 	Clear(DarkRed);
 	DrawRectangle(120, 0, GrandezzaRettangoloLaterale_e_PuntoBello, IMM2D_HEIGHT, Black);
-	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 	DrawImage(IMM2D_WIDTH - ((float)(GrandezzaRettangoloLaterale_e_PuntoBello / 2) * 1.75), 50, Comandi);
 	Wait(750);
 	DrawString(120 / 2 - 35, (IMM2D_HEIGHT / 2) - 23, "TETRIS", "Arial", 14, Red);
@@ -529,7 +529,7 @@ BossBattle:
 
 	Clear(DarkRed);
 	DrawRectangle(120, 0, GrandezzaRettangoloLaterale_e_PuntoBello, IMM2D_HEIGHT, Black);
-	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 6, White);
+	DrawString(GrandezzaRettangoloLaterale_e_PuntoBello + 40, 0, std::to_string(Punteggio).c_str(), "Arial", 11, White);
 	DrawImage(IMM2D_WIDTH - ((float)(GrandezzaRettangoloLaterale_e_PuntoBello / 2) * 1.75), 50, Comandi);
 	Wait(750);
 	DrawString(120 / 2 - 35, (IMM2D_HEIGHT / 2) - 23, "TETRIS", "Arial", 14, Red);
@@ -612,7 +612,7 @@ BossBattle:
 			}
 
 			// ROTAZIONE
-			if (tasto == 'w' || tasto == 'W' || tasto == 'r' || tasto == 'R' || tasto == ' ') {
+			if (tasto == 'w' || tasto == 'W' || tasto == 'r' || tasto == 'R' || tasto == Up) {
 				int prossimaRot = (rotazione + 1) % 4;
 				if (PosizioneValida(QualeBlocco, xAttuale, yAttuale, prossimaRot, GrandezzaPredefinita, griglia)) {
 					rotazione = prossimaRot;
@@ -620,7 +620,7 @@ BossBattle:
 			}
 
 			// DISCESA VELOCE
-			if (tasto == 's' || tasto == 'S' || tasto == Down) {
+			if (tasto == 's' || tasto == 'S' || tasto == Down || tasto == ' ') {
 				if (PosizioneValida(QualeBlocco, xAttuale, yAttuale + GrandezzaPredefinita, rotazione, GrandezzaPredefinita, griglia)) {
 					yAttuale += GrandezzaPredefinita;
 				}
