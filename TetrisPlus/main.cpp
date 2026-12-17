@@ -84,7 +84,7 @@ void run() {
 
 	int rotazione = 0;
 
-	int Punteggio = 5000;
+	int Punteggio = 0;
 
 	int GrandezzaRettangoloLaterale_e_PuntoBello = IMM2D_WIDTH - 120;
 	///////////////////////////////////////////////
